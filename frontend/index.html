@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Switch Floor Map</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="title">Switch Floor Map</div>
+        <div class="statusbar">
+          <div class="stat"><strong id="cnt-on">0</strong> online</div>
+          <div class="stat"><strong id="cnt-off">0</strong> offline</div>
+          <div class="stat">last poll: <strong id="last-poll">—</strong></div>
+          <span class="badge badge-mock" id="mode-badge">mock data</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="legend">
+          <div class="leg"><div class="legdot" style="background:#3B6D11"></div>online</div>
+          <div class="leg"><div class="legdot" style="background:#A32D2D"></div>offline</div>
+          <div class="leg"><div class="legdot" style="background:#888780"></div>unknown</div>
+        </div>
+        <button class="refresh-btn" id="refresh-btn" onclick="refreshNow()">
+          <i class="ti ti-refresh"></i> Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="map-card">
+        <div class="map-hint" id="floor-label">Floor 2 — Building A &nbsp;|&nbsp; click a room for details</div>
+        <svg id="floor-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="sidebar">
+        <div class="panel">
+          <div class="tab-row">
+            <div class="tab active" id="tab-dev" onclick="switchTab('dev')">Devices</div>
+            <div class="tab" id="tab-conn" onclick="switchTab('conn')">Connect</div>
+            <div class="tab" id="tab-sheet" onclick="switchTab('sheet')">Sheet</div>
+          </div>
+
+          <div id="pane-dev">
+            <div class="dev-list" id="dev-list"></div>
+          </div>
+
+          <div id="pane-conn" style="display:none">
+            <div class="cfg-row">
+              <span class="cfg-lbl">Switch IP</span>
+              <input class="cfg-in" id="cfg-ip" placeholder="192.168.1.1" />
+            </div>
+            <div class="cfg-row">
+              <span class="cfg-lbl">Username</span>
+              <input class="cfg-in" id="cfg-user" placeholder="api-readonly" />
+            </div>
+            <div class="cfg-row">
+              <span class="cfg-lbl">Password</span>
+              <input class="cfg-in" id="cfg-pass" type="password" placeholder="••••••••" />
+            </div>
+            <div class="cfg-row">
+              <span class="cfg-lbl">WS URL</span>
+              <input class="cfg-in" id="cfg-ws" placeholder="ws://localhost:8000/ws" />
+            </div>
+            <button class="conn-btn" onclick="connectWS()">Connect to backend</button>
+            <div class="cfg-note">
+              Run the Python backend, then enter its WebSocket URL above.
+              Demo runs on mock data until connected.
+            </div>
+          </div>
+
+          <div id="pane-sheet" style="display:none">
+            <div class="cfg-note" style="margin-bottom:8px">
+              Paste your Google Sheet ID to load room and port labels from your sheet.
+            </div>
+            <div class="sheet-row">
+              <input class="sheet-in" id="sheet-id-in" placeholder="Sheet ID…" />
+              <button class="sheet-btn" onclick="loadSheet()">Load</button>
+            </div>
+            <div id="sheet-status"></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="panel-hd">Details</div>
+          <div class="det-empty" id="det-empty">Click a room to see details</div>
+          <div id="det-content" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
